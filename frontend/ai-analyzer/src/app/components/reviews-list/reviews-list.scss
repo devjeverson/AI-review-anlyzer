@@ -1,0 +1,33 @@
+.reviews {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+}
+
+.review {
+
+  border: 1px solid #e5e7eb;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+}
+
+.sentiment {
+
+  font-weight: bold;
+
+}
+
+.sentiment.positive { color: green; }
+.sentiment.neutral { color: orange; }
+.sentiment.negative { color: red; }

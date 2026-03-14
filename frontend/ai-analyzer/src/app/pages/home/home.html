@@ -1,0 +1,27 @@
+<div class="page">
+
+  <div class="product-section">
+    <app-product-card></app-product-card>
+  </div>
+
+  <div class="review-section">
+
+    <app-review-form
+      (reviewSubmitted)="reloadData()">
+    </app-review-form>
+
+  </div>
+
+  <div class="analytics-section">
+
+    <app-sentiment-summary></app-sentiment-summary>
+
+  </div>
+
+  <div class="reviews-section">
+
+    <app-reviews-list></app-reviews-list>
+
+  </div>
+
+</div>

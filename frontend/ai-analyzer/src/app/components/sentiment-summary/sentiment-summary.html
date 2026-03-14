@@ -1,0 +1,71 @@
+<div *ngIf="analytics" class="analytics">
+
+<h3>Product Insights</h3>
+
+<div class="stats">
+
+<div class="stat">
+<span>{{analytics.average_rating}}</span>
+<p>Average Rating</p>
+</div>
+
+<div class="stat positive">
+<span>{{analytics.sentiment_summary.positive}}%</span>
+<p>Positive</p>
+</div>
+
+<div class="stat neutral">
+<span>{{analytics.sentiment_summary.neutral}}%</span>
+<p>Neutral</p>
+</div>
+
+<div class="stat negative">
+<span>{{analytics.sentiment_summary.negative}}%</span>
+<p>Negative</p>
+</div>
+
+</div>
+
+<h4>Top Topics</h4>
+
+<ul>
+<li *ngFor="let topic of analytics.top_topics">
+{{topic}}
+</li>
+</ul>
+
+@if (analytics) {
+  <div class="analytics">
+    <h3>Product Insights</h3>
+
+    <div class="stats">
+      <div class="stat">
+        <span>{{ analytics.average_rating }}</span>
+        <p>Average Rating</p>
+      </div>
+
+      <div class="stat positive">
+        <span>{{ analytics.sentiment_summary.positive }}%</span>
+        <p>Positive</p>
+      </div>
+
+      <div class="stat neutral">
+        <span>{{ analytics.sentiment_summary.neutral }}%</span>
+        <p>Neutral</p>
+      </div>
+
+      <div class="stat negative">
+        <span>{{ analytics.sentiment_summary.negative }}%</span>
+        <p>Negative</p>
+      </div>
+    </div>
+
+    <h4>Top Topics</h4>
+    <ul>
+      @for (topic of analytics.top_topics ?? []; track $index) {
+        <li>{{ topic }}</li>
+      }
+    </ul>
+  </div>
+}
+

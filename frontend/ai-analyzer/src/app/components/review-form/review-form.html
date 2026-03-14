@@ -1,0 +1,22 @@
+<div class="review-form">
+
+  <h3>Leave your review</h3>
+
+  <textarea
+    [(ngModel)]="reviewText"
+    placeholder="Tell us what you think about the product">
+  </textarea>
+
+  <app-rating-stars
+    (ratingChange)="rating=$event">
+  </app-rating-stars>
+
+  <button
+    (click)="submit()"
+    [disabled]="loading">
+
+    {{ loading ? 'Submitting...' : 'Submit Review' }}
+
+  </button>
+
+</div>

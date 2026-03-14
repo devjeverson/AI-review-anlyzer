@@ -1,0 +1,27 @@
+.stars {
+
+  font-size: 26px;
+
+  cursor: pointer;
+
+}
+
+span {
+
+  color: #d1d5db;
+
+  transition: 0.2s;
+
+}
+
+span.active {
+
+  color: #fbbf24;
+
+}
+
+span:hover {
+
+  transform: scale(1.2);
+
+}

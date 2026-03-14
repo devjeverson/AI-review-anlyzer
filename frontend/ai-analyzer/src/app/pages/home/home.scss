@@ -1,0 +1,27 @@
+.page {
+
+  max-width: 900px;
+  margin: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+
+  padding: 40px;
+
+}
+
+.product-section,
+.review-section,
+.analytics-section,
+.reviews-section {
+
+  background: white;
+
+  padding: 25px;
+
+  border-radius: 12px;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+
+}

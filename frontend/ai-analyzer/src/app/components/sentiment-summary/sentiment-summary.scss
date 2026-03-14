@@ -1,0 +1,45 @@
+.analytics {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+}
+
+.stats {
+
+  display: flex;
+
+  gap: 20px;
+
+}
+
+.stat {
+
+  flex: 1;
+
+  background: #f9fafb;
+
+  padding: 15px;
+
+  border-radius: 10px;
+
+  text-align: center;
+
+}
+
+.stat span {
+
+  font-size: 22px;
+
+  font-weight: bold;
+
+}
+
+.positive span { color: #16a34a; }
+
+.neutral span { color: #ca8a04; }
+
+.negative span { color: #dc2626; }

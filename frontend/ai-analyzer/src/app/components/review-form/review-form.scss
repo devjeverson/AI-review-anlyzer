@@ -1,0 +1,63 @@
+.review-form {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+}
+
+textarea {
+
+  min-height: 120px;
+
+  border: 1px solid #e5e7eb;
+
+  border-radius: 8px;
+
+  padding: 12px;
+
+  font-size: 14px;
+
+}
+
+textarea:focus {
+
+  outline: none;
+
+  border-color: #2563eb;
+
+}
+
+button {
+
+  width: 160px;
+
+  background: #2563eb;
+
+  color: white;
+
+  border: none;
+
+  border-radius: 8px;
+
+  padding: 10px;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+
+}
+
+button:hover {
+
+  background: #1d4ed8;
+
+}
+
+button:disabled {
+
+  opacity: 0.5;
+
+}
