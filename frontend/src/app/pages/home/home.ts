@@ -27,8 +27,8 @@ export class Home {
 
   reloadData() {
 
-    this.analytics.ngOnInit();
-    this.reviews.ngOnInit();
+    if (this.analytics) this.analytics.ngOnInit();
+    if (this.reviews) this.reviews.loadReviews();
 
   }
 

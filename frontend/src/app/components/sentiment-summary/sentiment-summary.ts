@@ -13,7 +13,13 @@ import { CommonModule } from '@angular/common';
   
 export class SentimentSummary implements OnInit {
 
-  @Input() analytics:any;
+  @Input() analytics:any = {
+    positive: 0,
+    neutral: 0,
+    negative: 0,
+    average_rating: 0,
+    topics: []
+  };
 
   constructor(private reviewService: ReviewService){}
 
