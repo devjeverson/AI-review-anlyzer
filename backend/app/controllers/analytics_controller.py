@@ -1,18 +1,14 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.database.database import SessionLocal
+from app.database.database import get_db
 from app.services.analytics_service import get_analytics
+from app.schemas.review_schema import AnalyticsResponse
 
-router = APIRouter(prefix="/analytics")
+router = APIRouter(prefix="/analytics", tags=["analytics"])
 
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
 
-@router.get("/")
+@router.get("/", response_model=AnalyticsResponse)
+@router.get("", response_model=AnalyticsResponse, include_in_schema=False)
 def analytics(db: Session = Depends(get_db)):
     return get_analytics(db)
