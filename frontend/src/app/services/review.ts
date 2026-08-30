@@ -1,46 +1,32 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
+import { Review, AnalyticsResponse } from '../models/review.model';
 
 export interface ReviewRequest {
   review_text: string;
   rating: number;
+  product_id?: string;
 }
-
-export interface SumaryResponse {
-  positive: number;
-  neutral: number;
-  negative: number;
-  average_rating: number;
-  topics: string[];
-}
-
-
 
 @Injectable({
   providedIn: 'root'
 })
 export class ReviewService {
-
-  private api = 'http://localhost:8000';
+  private api = environment.apiUrl;
 
   constructor(private http: HttpClient) {}
 
-  submitReview(review: ReviewRequest): Observable<any>{
-    return this.http.post<SumaryResponse>(`${this.api}/reviews`, review);
+  submitReview(review: ReviewRequest): Observable<Review> {
+    return this.http.post<Review>(`${this.api}/reviews`, review);
   }
 
-  getAnalytics(): Observable<any>{
-    return this.http.get(`${this.api}/analytics`);
+  getReviews(): Observable<Review[]> {
+    return this.http.get<Review[]>(`${this.api}/reviews`);
   }
 
-  getReviews(): Observable<any>{
-    return this.http.get(`${this.api}/reviews`);
+  getAnalytics(): Observable<AnalyticsResponse> {
+    return this.http.get<AnalyticsResponse>(`${this.api}/analytics`);
   }
-
-  getSumary(): Observable<SumaryResponse>{
-    return this.http.get<SumaryResponse>(`${this.api}/analytics`);
-  }
-
-
 }
