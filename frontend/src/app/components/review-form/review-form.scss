@@ -57,7 +57,12 @@ button:hover {
 }
 
 button:disabled {
-
   opacity: 0.5;
+}
 
+.error {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
 }

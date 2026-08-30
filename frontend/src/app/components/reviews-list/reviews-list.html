@@ -2,18 +2,21 @@
 
   <h3>Recent Reviews</h3>
 
-   @for (review of reviews; track review.id) {
-
-     <div class="review">
-
-       <p>{{review.review_text}}</p>
-
-       <span>⭐ {{review.rating}}</span>
-
-       <span>{{review.sentiment}}</span>
-
-     </div>
-
-   }
+  @if (!reviews || reviews.length === 0) {
+    <p class="empty">No reviews yet. Be the first to share your experience!</p>
+  } @else {
+    @for (review of reviews; track review.id) {
+      <div class="review">
+        <div class="review-content">
+          <p>{{ review.review_text }}</p>
+          <small class="date">{{ review.created_at }}</small>
+        </div>
+        <div class="review-meta">
+          <span>⭐ {{ review.rating }}</span>
+          <span class="sentiment" [class.positive]="review.sentiment==='positive'" [class.neutral]="review.sentiment==='neutral'" [class.negative]="review.sentiment==='negative'">{{ review.sentiment }}</span>
+        </div>
+      </div>
+    }
+  }
 
 </div>

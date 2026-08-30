@@ -39,7 +39,15 @@
 }
 
 .positive span { color: #16a34a; }
-
 .neutral span { color: #ca8a04; }
-
 .negative span { color: #dc2626; }
+
+.stat small {
+  display: block;
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.empty { color: #6b7280; font-style: italic; }
+.skeleton { opacity: 0.6; }

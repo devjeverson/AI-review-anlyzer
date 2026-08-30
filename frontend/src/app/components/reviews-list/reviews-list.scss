@@ -9,25 +9,41 @@
 }
 
 .review {
-
   border: 1px solid #e5e7eb;
-
   padding: 15px;
-
   border-radius: 10px;
-
   display: flex;
-
   justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
 
+.review-content {
+  flex: 1;
+  p { margin: 0 0 4px 0; }
+  .date { color: #6b7280; font-size: 12px; }
+}
+
+.review-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
 }
 
 .sentiment {
-
   font-weight: bold;
-
+  text-transform: capitalize;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
 }
 
-.sentiment.positive { color: green; }
-.sentiment.neutral { color: orange; }
-.sentiment.negative { color: red; }
+.sentiment.positive { color: #16a34a; background: #dcfce7; }
+.sentiment.neutral { color: #ca8a04; background: #fef9c3; }
+.sentiment.negative { color: #dc2626; background: #fee2e2; }
+
+.empty {
+  color: #6b7280;
+  font-style: italic;
+}

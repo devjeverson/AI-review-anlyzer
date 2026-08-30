@@ -9,21 +9,38 @@
       <div class="stat positive">
         <span>{{ analytics.positive }}</span>
         <p>Positive</p>
+        @if (analytics.sentiment_summary) {
+          <small>{{ analytics.sentiment_summary.positive }}%</small>
+        }
       </div>
       <div class="stat neutral">
         <span>{{ analytics.neutral }}</span>
         <p>Neutral</p>
+        @if (analytics.sentiment_summary) {
+          <small>{{ analytics.sentiment_summary.neutral }}%</small>
+        }
       </div>
       <div class="stat negative">
         <span>{{ analytics.negative }}</span>
         <p>Negative</p>
+        @if (analytics.sentiment_summary) {
+          <small>{{ analytics.sentiment_summary.negative }}%</small>
+        }
       </div>
     </div>
     <h4>Top Topics</h4>
-    <ul>
-      @for (topic of analytics.topics ?? []; track $index) {
-        <li>{{ topic }}</li>
-      }
-    </ul>
+    @if ((analytics.top_topics ?? analytics.topics)?.length) {
+      <ul>
+        @for (topic of (analytics.top_topics ?? analytics.topics); track $index) {
+          <li>{{ topic }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">No topics yet.</p>
+    }
+  </div>
+} @else {
+  <div class="analytics skeleton">
+    <p>Loading analytics...</p>
   </div>
 }
