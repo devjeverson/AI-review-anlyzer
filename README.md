@@ -1,6 +1,6 @@
-# AI Product Review Analyzer
+# NLP Review Analyzer (TextBlob Enriched)
 
-Sistema full-stack que utiliza NLP para analisar avaliações de produtos.
+Sistema full-stack que utiliza NLP (TextBlob hybrid + stopwords) para analisar avaliações de produtos. Baseline rule-based com roadmap para transformer/LLM.
 
 ## Arquitetura
 

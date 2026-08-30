@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "ai-analyzer": {
+    "nlp-review-analyzer": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -72,10 +72,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "ai-analyzer:build:production"
+              "buildTarget": "nlp-review-analyzer:build:production"
             },
             "development": {
-              "buildTarget": "ai-analyzer:build:development"
+              "buildTarget": "nlp-review-analyzer:build:development"
             }
           },
           "defaultConfiguration": "development"

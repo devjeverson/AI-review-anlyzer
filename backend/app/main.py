@@ -15,9 +15,9 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="AI Product Review Analyzer",
+    title="NLP Review Analyzer",
     version="1.0.0",
-    description="NLP review analyzer with sentiment and topic extraction",
+    description="NLP review analyzer (TextBlob enriched) with sentiment and topic extraction",
     redirect_slashes=False,
     lifespan=lifespan,
 )
@@ -40,7 +40,7 @@ def health_check():
 
 @app.get("/", tags=["health"])
 def root():
-    return {"message": "AI Product Review Analyzer API", "docs": "/docs"}
+    return {"message": "NLP Review Analyzer API (TextBlob enriched)", "docs": "/docs"}
 
 
 app.include_router(review_router)
