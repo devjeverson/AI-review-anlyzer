@@ -5,23 +5,22 @@
   </div>
 
   <div class="review-section">
-
-    <app-review-form
-      (reviewSubmitted)="reloadData()">
-    </app-review-form>
-
+    <app-review-form (reviewSubmitted)="reloadData()"></app-review-form>
   </div>
 
+  @if (loading) {
+    <p>Loading insights...</p>
+  }
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
   <div class="analytics-section">
-
-    <app-sentiment-summary></app-sentiment-summary>
-
+    <app-sentiment-summary [analytics]="analytics"></app-sentiment-summary>
   </div>
 
   <div class="reviews-section">
-
-    <app-reviews-list></app-reviews-list>
-
+    <app-reviews-list [reviews]="reviews"></app-reviews-list>
   </div>
 
 </div>

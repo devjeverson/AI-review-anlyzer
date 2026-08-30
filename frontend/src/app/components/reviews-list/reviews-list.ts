@@ -1,29 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ReviewService } from '../../services/review';
+import { Component, Input } from '@angular/core';
+import { Review } from '../../models/review.model';
 
 @Component({
   selector: 'app-reviews-list',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './reviews-list.html',
   styleUrls: ['./reviews-list.scss']
 })
-export class ReviewsList implements OnInit {
-
-  reviews:any[] = [];
-
-  constructor(private reviewService: ReviewService){}
-
-  ngOnInit(){
-    this.loadReviews();
-  }
-
-  loadReviews() {
-
-    this.reviewService.getReviews()
-      .subscribe(data => this.reviews = data);
-
-  }
-
+export class ReviewsList {
+  @Input({ required: true }) reviews: Review[] | null = null;
 }

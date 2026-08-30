@@ -1,22 +1,37 @@
-<div class="review-form">
+<form class="review-form" [formGroup]="form" (ngSubmit)="submit()">
 
   <h3>Leave your review</h3>
 
   <textarea
-    [(ngModel)]="reviewText"
+    formControlName="review_text"
     placeholder="Tell us what you think about the product">
   </textarea>
+  @if (reviewTextControl.touched && reviewTextControl.invalid) {
+    <small class="error">
+      @if (reviewTextControl.hasError('required')) { Review is required }
+      @if (reviewTextControl.hasError('minlength')) { Minimum 10 characters }
+      @if (reviewTextControl.hasError('maxlength')) { Maximum 500 characters }
+    </small>
+  }
 
   <app-rating-stars
-    (ratingChange)="rating=$event">
+    [rating]="ratingControl.value"
+    (ratingChange)="onRatingChange($event)">
   </app-rating-stars>
+  @if (ratingControl.touched && ratingControl.hasError('min')) {
+    <small class="error">Select a rating</small>
+  }
+
+  @if (errorMessage) {
+    <small class="error">{{ errorMessage }}</small>
+  }
 
   <button
-    (click)="submit()"
+    type="submit"
     [disabled]="loading">
 
     {{ loading ? 'Submitting...' : 'Submit Review' }}
 
   </button>
 
-</div>
+</form>
