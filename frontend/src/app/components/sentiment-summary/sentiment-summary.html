@@ -29,9 +29,9 @@
       </div>
     </div>
     <h4>Top Topics</h4>
-    @if ((analytics.top_topics ?? analytics.topics)?.length) {
+    @if (analytics.top_topics.length) {
       <ul>
-        @for (topic of (analytics.top_topics ?? analytics.topics); track $index) {
+        @for (topic of analytics.top_topics; track $index) {
           <li>{{ topic }}</li>
         }
       </ul>
